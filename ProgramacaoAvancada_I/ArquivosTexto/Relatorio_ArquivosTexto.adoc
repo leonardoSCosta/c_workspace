@@ -1,0 +1,202 @@
+= Relatório de programação avançada
+:Author:    Leonardo da Silva Costa - RA: 11.216.091-6
+:Email:     <unieleocosta@fei.edu.br>
+:Date:      10/03/2020
+:source-highlighter: rouge
+
+{author}
+| Engenharia de Automação e Controle
+
+== Descrição do código
+
+Definição das bibliotecas utilizadas.
+
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+----
+
+Função utilizada para retornar o tamanho do arquivo *f*. Também é possível utilizar a função *fstat*, ela retorna diversas informações sobre o arquivo fornecido, entre elas, o tamanho dele em bytes.
+
+[source,c]
+----
+long lTamanhoArquivo(FILE *f)
+----
+
+Função principal.
+
+[source,c]
+----
+int main()
+----
+
+Variáveis utilizadas.
+
+[source,c]
+----
+FILE *fp; // Ponteiro para o arquivo a ser lido/escrito
+char *nomeLeitura;
+char *nomeEscrita;
+char *conteudoLido;
+----
+
+Aloca a memória necessária para receber o nome dos arquivos.
+
+[source,c]
+----
+nomeLeitura = (char *) malloc(200 * sizeof(char));
+nomeEscrita = (char *) malloc(200 * sizeof(char));
+----
+
+Recebe o arquivo para leitura.
+
+[source,c]
+----
+printf("Digite o nome do arquivo para leitura: ");
+fgets(nomeLeitura, 200, stdin);
+strtok(nomeLeitura, "\n"); // Remove o \n do final
+----
+
+Recebe o arquivo para escrita.
+
+[source,c]
+----
+printf("Digite o nome do arquivo para escrita: ");
+fgets(nomeEscrita, 200, stdin);
+strtok(nomeEscrita, "\n"); // Remove o \n do final
+----
+
+A função *strtok* separa a string fornecida quando encontra os tokens fornecidos, no caso é o *\n*, como ele só existe no final da string, a função irá retornar uma string sem *\n* no final.
+
+Tenta abrir o arquivo para leitura.
+
+[source,c]
+----
+fp = fopen(nomeLeitura, "r");
+----
+
+Checa se não houve erro.
+
+[source,c]
+----
+if(fp != NULL)
+----
+
+Calcula o tamanho do arquivo, cria um ponteiro para receber as linhas do arquivo e cria uma variável que contém o último caractere lido.
+
+[source,c]
+----
+long tamanhoArquivo = lTamanhoArquivo(fp);
+char *linha;
+char ultimoCharLido = 0;
+----
+
+Aloca a memória necessária para ler o arquivo completo e as linhas.
+
+[source,c]
+----
+conteudoLido = (char *) malloc( tamanhoArquivo * sizeof(char));
+linha = (char *) malloc(255 * sizeof(char));
+----
+
+Lê o arquivo inteiro, salva o conteúdo em um único ponteiro (*conteudoLido*) e fecha o arquivo no final.
+
+[source,c]
+----
+while (fgets(linha, 255, fp) != NULL)
+    strcat(conteudoLido, linha); // Concatena as linhas lidas em um único ponteiro
+fclose(fp);
+----
+
+Lê o conteudo do arquivo e faz a contagem de espaços, palavras e caracteres.
+
+[source,c]
+----
+while (*conteudoLido != 0)
+{
+    if(*conteudoLido == ' ' || *conteudoLido == '\n')
+    {
+        if(*conteudoLido == ' ')
+            nEspacos++;
+
+        if(ultimoCharLido != ' ' && ultimoCharLido != 0)
+            nPalavras++;
+    }
+    else
+    {
+        nCaracteres++;
+    }
+    ultimoCharLido = *conteudoLido;
+    conteudoLido++;
+}
+----
+
+Se o ultimo caractere nao for um espaço e não for nulo, o arquivo termina com uma palavra, portanto, devemos incrementar a contagem mais uma vez.
+
+[source,c]
+----
+if(ultimoCharLido != ' ' && ultimoCharLido != 0)
+    nPalavras++;
+----
+
+Abre o arquivo para escrita.
+
+[source,c]
+----
+fp = fopen(nomeEscrita, "w");
+----
+
+Se não houve nenhum erro, escreve as informações no arquivo e o fecha.
+
+[source,c]
+----
+if(fp != NULL)
+{
+    fprintf(fp, "********** ARQUIVO: %s **********\n", nomeLeitura);
+    fprintf(fp, "Quantidade de palavras: %d\n", nPalavras);
+    fprintf(fp, "Quantidade de caracteres: %d\n", nCaracteres);
+    fprintf(fp, "Quantidade de espacos: %d\n", nEspacos);
+    fprintf(fp, "*********************************");
+    fclose(fp);
+}
+----
+
+Para ambos os arquivos, caso ocorra algum erro uma mensagem indicando-o é mostrada.
+
+[source,c]
+----
+else
+{
+    printf("Erro ao criar arquivo!\n");
+    exit(1);
+}
+
+...
+
+else
+{
+    printf("Erro ao abrir o arquivo\n");
+    exit(1);
+}
+----
+
+== Comentários
+
+Para checar se o arquivo de escrita já existe antes de criá-lo, uma alternativa bem simples seria tentar abrir o arquivo para leitura, se não houver erro, o arquivo já existe, senão, o arquivo não existe. Também existem funções dedicadas para esta tarefa.
+
+== Arquivo de Leitura
+
+image::arquivoLeitura.png[]
+
+== Arquivo de Escrita/Saída
+
+image::arquivoSaida.png[]
+
+== Código Completo
+
+[source,c]
+----
+include::ATV3.c[]
+----

@@ -1,0 +1,145 @@
+{
+    "active": true,
+    "cycle": [
+        {
+            "active": false,
+            "mode": 0,
+            "time_1": "00:10",
+            "time_1_active": true,
+            "time_2": "00:42",
+            "time_2_active": false,
+            "time_init": "2021-01-0416:00:00+00:00"
+        }
+    ],
+    "sched": [
+        {
+            "active": false,
+            "hour": "14:18",
+            "repeat": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+            ]
+        }
+    ],
+    "timer": [
+        {
+            "active": false,
+            "hour": "10:11"
+        }
+    ]
+}
+
+"params": {
+    "auto_control": {
+        "active": true,
+        "cycle": [
+            {
+                "active": false,
+                "mode": 0,
+                "time_1": "00:10",
+                "time_1_active": true,
+                "time_2": "00:42",
+                "time_2_active": false,
+                "time_init": "2021-01-0416:00:00+00:00"
+            }
+        ],
+        "sched": [
+            {
+                "active": false,
+                "hour": "14:18",
+                "repeat": [
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false,
+                    false
+                ]
+            }
+        ],
+        "timer": [
+            {
+                "active": false,
+                "hour": "10:11"
+            }
+        ]
+    },
+    "billing_close_day": 10,
+    "name": "RefrigeradordaCozinha",
+    "parent_device_ref": "<google.cloud.firestore_v1.document.DocumentReferenceobjectat0x7f4a8779f400>",
+    "power_control": {
+        "active": true,
+        "alarm": 80,
+        "auto_control": true,
+        "cons_limit_kwh": 100,
+        "cycle": {
+            "daily": true,
+            "monthly": false,
+            "weekly": false
+        },
+        "eco_mode": true,
+        "from_energy_program": true
+    },
+    "power_on_notifier": {
+        "active": true,
+        "always_power_off": true
+    }
+}
+
+329) auto_control: {
+    "active": true,
+    "cycle": [
+        {
+            "active": false,
+            "mode": 0,
+            "time_1": "00:10",
+            "time_1_active": true,
+            "time_2": "00:42",
+            "time_2_active": false,
+            "time_init": "2021-01-0416:00:00+00:00"
+        }
+    ],
+    "sched": [
+        {
+            "active": false,
+            "hour": "14:18",
+            "repeat": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+            ]
+        }
+    ],
+    "timer": [
+        {
+            "active": false,
+            "hour": "10:11"
+        }
+    ]
+}
+
+663) power_control: {
+    "active": true,
+    "alarm": 80,
+    "auto_control": true,
+    "cons_limit_kwh": 100,
+    "cycle": {
+        "daily": true,
+        "monthly": false,
+        "weekly": false
+    },
+    "eco_mode": true,
+    "from_energy_program": true
+}
+
+1065) power_control: 1136) auto_control: 

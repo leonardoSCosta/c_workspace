@@ -1,0 +1,5 @@
+********** ARQUIVO: arquivo2.txt **********
+Quantidade de palavras: 5
+Quantidade de caracteres: 14
+Quantidade de espacos: 4
+*********************************

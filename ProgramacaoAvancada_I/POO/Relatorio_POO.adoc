@@ -1,0 +1,187 @@
+= Relatório de programação avançada
+:Author:    Leonardo da Silva Costa - RA: 11.216.091-6
+:Email:     <unieleocosta@fei.edu.br>
+:Date:      {localdate}
+:source-highlighter: rouge
+
+{author}
+| Engenharia de Automação e Controle
+
+== Descrição do código - Arquivo Header
+
+Inclusão das bibliotecas utilizadas
+
+[source,c++]
+----
+#include <stdlib.h>
+#include <iostream>
+#include <random>
+----
+
+Classe utilizada para implementar a pilha.
+
+[source,c++]
+----
+class Pilha
+----
+
+Atributos privados da classe Pilha. O ponteiro *pilha* possui o endereço inicial da pilha. O ponteiro *posicaoAtual* indica o endereço do último item da pilha. A variável *tamanho* indica o tamanho da pilha.
+
+[source,c++]
+----
+private:
+    int *pilha;
+    int *posicaoAtual;
+    int tamanho;
+----
+
+Construtor e destrutor do objeto, respectivamente.
+
+[source,c++]
+----
+public:
+    Pilha();
+    ~Pilha();
+----
+
+Métodos que a pilha pode executar.
+
+[source,c++]
+----
+    void push(int val);
+    int pop();
+    int getTamanho();
+----
+
+== Descrição do Código - Arquivo Source
+
+Definição do método construtor do objeto. Ele é responsável por inicializar os ponteiros e zerar o tamanho da pilha.
+
+[source,c++]
+----
+Pilha::Pilha()
+{
+    this->pilha = nullptr;
+    this->posicaoAtual = nullptr;
+    this->tamanho = 0;
+}
+----
+
+Definição do método destrutor do objeto. Ele é responsável por desalocar a memória alocada pela pilha, caso ela exista.
+
+[source,c++]
+----
+Pilha::~Pilha()
+{
+    if(tamanho > 0)
+    {
+        free(this->pilha);
+        std::cout << "Pilha desalocada" << std::endl;
+    }
+}
+----
+
+Definição do método de *push*. Ele é responsável por inserir valores na pilha, alocando memória conforme necessário.
+
+[source,c++]
+----
+void Pilha::push(int val)
+{
+    this->tamanho++;
+    if(tamanho == 1)
+    {
+        this->pilha = (int *)malloc(tamanho * sizeof(int));
+    }
+    else
+    {   
+        this->pilha = (int *)realloc(this->pilha, tamanho * sizeof(int));
+    }
+    this->posicaoAtual = this->pilha + tamanho - 1;
+    *this->posicaoAtual = val;
+    std::cout << "Pushed: " << val;
+}
+----
+
+Método de *pop*. Ele é responsável por remover valores da pilha, desalocando a memória conforme necessário.
+
+[source,c++]
+----
+int Pilha::pop()
+{
+    int val = -1;
+
+    if(tamanho > 0)
+    {
+        val = *this->posicaoAtual;
+        this->tamanho--;
+        this->pilha = (int *)realloc(this->pilha, tamanho * sizeof(int));
+        this->posicaoAtual = this->pilha + tamanho - 1;
+    }
+    else
+    {
+        std::cout << "\nPilha Vazia!!!\n";
+    }
+    return val;
+}
+----
+
+Método que retorna o tamanho da pilha.
+
+[source,c++]
+----
+int Pilha::getTamanho()
+{
+    return this->tamanho;
+}
+----
+
+Função principal. Utilizada para testar os métodos de *push*, *pop* e mostrar o tamanho da pilha.
+
+[source,c++]
+----
+int main()
+{
+    Pilha p;
+
+    std::cout << "\nPreenchendo a pilha:\n";
+    for (int i = 0; i < 100; ++i)
+    {
+        p.push(rand() % 1000);
+        std::cout << "\t";
+
+        if((i+1) % 10 == 0)
+            std::cout << std::endl;
+    }
+
+    std::cout << "\nO tamanho da pilha é " << p.getTamanho() << std::endl;
+    std::cout << "\nRetirando valores da pilha:\n";
+
+    for (int i = 0; i < 100; ++i)
+    {
+        std::cout << "Popped: " << p.pop() << "\t";
+
+        if((i+1) % 10 == 0)
+            std::cout << std::endl;
+    }
+    std::cout << std::endl;
+}
+----
+
+== Código Completo
+
+=== Header
+[source,c++]
+----
+include::pilha.h[]
+----
+
+=== Source
+
+[source,c++]
+----
+include::pilha.cpp[]
+----
+
+== Resultado da Execução
+
+image::result.png[]

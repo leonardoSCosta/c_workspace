@@ -1,0 +1,143 @@
+= Relatório de programação avançada
+:Author:    Leonardo da Silva Costa - RA: 11.216.091-6
+:Email:     <unieleocosta@fei.edu.br>
+:Date:      10/03/2020
+:source-highlighter: rouge
+
+{author}
+| Engenharia de Automação e Controle
+
+== Descrição do código
+
+Definição das bibliotecas utilizadas.
+
+[source,c]
+----
+#include<stdlib.h>
+#include<stdio.h>
+----
+
+Tipos de operações realizadas.
+
+[source,c]
+----
+enum
+{
+    SOMA_TOTAL              = 0,
+    SOMA_DIAGONAL_PRINCIPAL = 1,
+    SOMA_PARES              = 2
+};
+----
+
+Função principal.
+
+[source,c]
+----
+int main()
+----
+
+Inicialização das variáveis utilizadas.
+
+[source,c]
+----             
+    int mSize            = 0;         // Tamanho da matriz
+    int valorCalculos[3] = {0, 0, 0}; // Valores calculados
+    int tipoCalculo      = 3;         // Tipo de calculo a ser realizado
+    int r                = 0;         // Índice das linhas
+    int c                = 0;         // Índice das colunas
+----
+
+Recebe a ordem da matriz e cria ela.
+
+[source,c]
+----
+    printf("Digite a ordem da matriz: ");
+    scanf("%d", &mSize);
+    int iMat[mSize][mSize];
+----
+
+Recebe os valores dos dados da matriz e realiza os cálculos possíveis, dessa forma evita-se o uso de um segundo duplo _for_ para fazer as contas.
+
+[source,c]
+----
+    for (r = 0; r < mSize; ++r)
+    {
+        for (c = 0; c < mSize; ++c)
+        {
+            printf("Digite o elemento %d da matriz iMat[%d][%d] = ", mSize*r + c + 1, r, c);
+            scanf("%d", &iMat[r][c]);
+            valorCalculos[SOMA_TOTAL] += iMat[r][c];
+
+            if(r == c)
+                valorCalculos[SOMA_DIAGONAL_PRINCIPAL] += iMat[r][c];
+
+            if(iMat[r][c] % 2 == 0)
+                valorCalculos[SOMA_PARES] += iMat[r][c];
+        }        
+    }
+----
+
+Mostra a matriz digitada.
+
+[source,c]
+----
+    printf("\nVoce digitou a seguinte matriz:\n");
+
+    for (r = 0; r < mSize; ++r)
+    {
+        for( c = 0; c < mSize; ++c)
+        {
+            if( c == 0)
+                printf("| ");
+
+            printf("%d ", iMat[r][c]);
+
+            if(c == mSize-1)
+                printf("|");
+        }
+        printf("\n");
+    }
+----
+
+Fornece ao usuário as opções de cálculo possíveis.
+
+[source,c]
+----
+    printf("\nEscolha o cálculo a ser realizado:\n\t");
+    printf("1 - Soma de todos os elementos da matriz\n\t");
+    printf("2 - Soma dos termos da diagonal principal\n\t");
+    printf("3 - Soma dos termos pares \n");
+----
+
+Recebe o tipo de cálculo desejado pelo usuário.
+
+[source,c]
+----
+    scanf("%d", &tipoCalculo);
+
+    while (tipoCalculo > 3)
+    {
+        printf("Digite uma opção valida: ");
+        scanf("%d", &tipoCalculo);
+    }
+----
+
+Mostra o valor do cálculo desejado e finaliza o programa.
+
+[source,c]
+----
+    printf("O valor do calculo e\x27: %d \n", valorCalculos[tipoCalculo-1]);
+    getchar();
+    return 0;
+----
+
+== Código Completo
+
+[source,c]
+----
+include::matriz.c[]
+----
+
+== Exemplo de execução
+
+image::Ex.png[800]

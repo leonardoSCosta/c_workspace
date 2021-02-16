@@ -1,0 +1,37 @@
+= Relatório da Atividade 2 de Programação Avançada
+Engenharia de Automação e Controle | Turma 630 - 8o Semestre
+
+:Author:    Leonardo da Silva Costa    - RA: 11.216.091-6
+:Author2:   João Pedro Corrêa Argentin - RA: 11.216.176-5
+:Author3:   Vinicius Lemos da Silva - RA: 11.216.084-1
+:Author4:   Kelven Cleiton Araújo Brandão - RA: 11.216.040-3
+
+{author}  +
+{author2} +
+{author3} +
+{author4} +
+
+== Código 
+
+[source,c]
+----
+include::Atividade2.c[]
+----
+
+== Arquivos Gerados
+
+Arquivo .txt da string.
+
+image::stringTXT.png[]
+
+Arquivo binário da string.
+
+image::stringBIN.png[]
+
+Arquivo binário do resultado da somatória.
+
+image::resSomaBin.png[]
+
+== Execução do código
+
+image::sim.png[]

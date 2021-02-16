@@ -1,0 +1,210 @@
+= Relatório de programação avançada
+:Author:    Leonardo da Silva Costa - RA: 11.216.091-6
+:Email:     <unieleocosta@fei.edu.br>
+:Date:      10/03/2020
+:source-highlighter: rouge
+
+{author}
+| Engenharia de Automação e Controle
+
+== Descrição do código
+
+Definição das bibliotecas utilizadas.
+[source,c]
+----
+#include<stdlib.h>
+#include<stdio.h>
+----
+
+
+Imprime na tela o resultado de uma operação, que está contido na variável _res_.
+
+[source,c]
+----
+void print_result(int res)
+{
+    printf("O resultado e igual a %d\n", res);
+}
+----
+
+Soma dois valores, _num1_ e _num2_, mostra e retorna o resultado obtido.
+
+[source,c]
+----
+int add(int num1, int num2)
+{   
+    int res = num1 + num2;
+    print_result(res);
+    return res;
+}
+----
+
+Subtrai _num2_ de _num1_, mostra e retorna o resultado obtido.
+
+[source,c]
+----
+int subtract(int num1, int num2)
+{
+    int res = num1 - num2;
+    print_result(res);
+    return res;
+}
+----
+
+Multiplica dois valores, _num1_ e _num2_, mostra e retorna o resultado obtido.
+
+[source,c]
+----
+int multiply(int num1, int num2)
+{
+    int res = num1 * num2;
+    print_result(res);
+    return res;
+}
+----
+
+Divide _num1_ por _num2_, mostra e retorna o resultado obtido.
+
+[source,c]
+----
+int divide(int num1, int num2)
+{
+    int res = num1 / num2;
+    print_result(res);
+    return res;
+}
+----
+
+Calcula o valor absoluto de _num_, mostra e retorna o resultado.
+
+[source,c]
+----
+int absoluto(int num)
+{
+    int res = num;
+    if(num < 0)
+        res *= -1;
+    print_result(res);
+    return res;
+}
+----
+
+Calcula o fatorial de _num_ de forma recursiva. A implementação foi feita dessa forma por ser mais simples e evitar o uso de um laço de repetição.
+
+[source,c]
+----
+int fat(int num)
+{
+    if(num > 1)
+        return num*fat(num-1);
+    return 1;
+}
+----
+
+Calcula o fatorial de _num_, mostra e retorna o resultado.
+[source,c]
+----
+int fatorial(int num)
+{
+    int res = fat(num);
+    print_result(res);
+    return res;
+}
+----
+
+Função principal.
+
+[source,c]
+----
+int main()
+----
+
+Declaração das variáveis utilizadas.
+
+[source,c]
+----
+char opcao = 0; // Opcao de calculo
+int num1, num2; // Valores fornecidos
+int val;        // Valor calculado
+----
+
+Laço de repetição do programa, enquanto a tecla *ESC* não for digitada, o programa se repete.
+
+[source,c]
+----
+while(opcao != 0x1B) // 0x1B = ESC
+----
+
+Recebe os números do usuário, assim como a opção de calculo desejada.
+
+Ao ler somente um caractere com o comando _scanf("%c", &var)_, o buffer de dados do teclado continua com o caractere de fim de linha, _\n_. Para corrigir isso, pode-se adicionar o _%*c_ na formatação do _scanf_, dessa forma, o comando irá consumir um caractere e salvar na variável especificada e o segundo caractere será consumido, porém, ignorado.
+
+[source,c]
+----
+printf("Insira o primeiro numero: ");
+scanf("%d%*c", &num1);// Consome o numero digitado + \n que fica no buffer
+
+printf("Insira o segundo numero: ");
+scanf("%d%*c", &num2);
+        
+printf("Escolha uma das seguintes opcoes:\n");
+printf("\ta - Adicao\n\ts - Subtracao\n\tm - Multiplicacao\n\td - Divisao\n\tA - Absoluto\n\tf - Fatorial\n\tOu pressione ESC para sair\n Opcao: ");
+
+scanf("%c%*c", &opcao);
+----
+
+Switch case para avaliar a opção escolhida pelo usuário.
+
+[source,c]
+----
+switch (opcao)
+{
+case 'a':
+    val = add(num1, num2);
+    break;
+case 's':
+    val = subtract(num1, num2);
+    break;
+case 'm':
+    val = multiply(num1, num2);
+    break;
+case 'd':
+    val = divide(num1, num2);
+    break;
+case 'A':
+    val = absoluto(num1);
+    val = absoluto(num2);
+    break;
+case 'f':
+    val = fatorial(num1);
+    val = fatorial(num2);
+    break;
+default:
+    break;
+}
+----
+
+== Código Completo - ATV 3
+
+[source,c]
+----
+include::ATV3/ATV3.c[]
+----
+
+== Exemplo de execução - ATV 3
+
+image::ATV3/exec.png[]
+
+== Código Completo - ATV 2
+
+[source,c]
+----
+include::ATV2/ATV2.c[]
+----
+
+== Código Completo - ATV 1
+
+[source,c]
+----
+include::ATV1/ATV1.c[]
+----

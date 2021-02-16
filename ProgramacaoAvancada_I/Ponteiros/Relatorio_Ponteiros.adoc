@@ -1,0 +1,129 @@
+= Relatório de programação avançada
+:Author:    Leonardo da Silva Costa - RA: 11.216.091-6
+:Email:     <unieleocosta@fei.edu.br>
+:Date:      10/03/2020
+:source-highlighter: rouge
+
+{author}
+| Engenharia de Automação e Controle
+
+== Descrição do código
+
+Definição das bibliotecas utilizadas.
+
+[source,c]
+----
+#include <stdio.h>
+#include <stdlib.h>
+#include <malloc.h>
+----
+
+Função principal.
+
+[source,c]
+----
+int main()
+----
+
+Modifica o comportamento do terminal para que o buffer de entrada (_stdin_) envie os dados assim que eles forem inseridos, ou seja, sem necessitar pressionar o _Enter_.
+
+[source,c]
+----
+system ("/bin/stty raw");
+----
+
+Ponteiro para o vetor de caracteres e ponteiro para o início do vetor de caracteres.
+
+[source,c]
+----
+char *vetor, *inicio;
+----
+
+Aloca de forma dinâmica 11 posições de memória para variáveis do tipo char e inicializa o ponteiro do início do vetor.
+
+[source,c]
+----
+vetor  = (char *) malloc(11 * sizeof(char));
+inicio = vetor;
+----
+
+Solicita ao usuário um vetor de caracteres de até 10 caracteres.
+
+[source,c]
+----
+int i;
+printf("Digite uma sequencia de caracteres: ");
+for(i = 0; i < 10; ++i)
+{
+*vetor = getchar();
+vetor++;
+}
+----
+
+Volta o comportamento do buffer de entrada ao normal.
+
+[source,c]
+----
+system ("/bin/stty cooked");
+----
+
+Insere o caractere nulo para indicar o fim da string e retorna o ponteiro do vetor para a posição inicial.
+
+[source,c]
+----
+*vetor = 0;
+vetor = inicio;
+----
+
+Mostra na tela os caracteres inseridos.
+
+[source,c]
+----
+printf("\nCaracteres digitados: %s \n", vetor);
+----
+
+== Comentários
+
+O uso dos comandos:
+
+[source,c]
+----
+system ("/bin/stty raw");
+system ("/bin/stty cooked");
+----
+
+Possibilita que os caracteres sejam inseridos sem pressionar a tecla de _Enter_, caso esse comportamento não seja importante, também é possível receber os caracteres da seguinte maneira:
+
+[source,c]
+----
+*vetor = getchar();
+getchar();
+----
+
+O segundo _getchar()_ serve para consumir o caractere *\n* que fica no buffer de entrada após ler o caractere inserido pelo usuário.
+
+Também é possível construir este programa sem impor uma limitação de caracteres ao usuário. Isso é possível devido à capacidade de alocação dinâmica de memória. Uma forma de realizar isto seria utilizando a função _realloc()_, a implementação disto pode ser vista a seguir.
+
+No código modificado foi feito o uso do ponteiro sem incrementar o valor do endereço que ele aponta, dessa forma não é necessário voltá-lo à posição inicial e algumas manipulações ficam mais simples.
+
+== Código Completo
+
+[source,c]
+----
+include::atividade2.c[]
+----
+
+== Código para Alteração Dinâmica de Memória
+
+[source,c]
+----
+include::atividade2Mod.c[]
+----
+
+== Exemplo de Execução
+
+image::exec.png[800]
+
+== Exemplo de Execução Modificado
+
+image::execMod.png[800]
