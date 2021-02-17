@@ -12,14 +12,14 @@ void add_json_object(char name[], parameter_t* names, float* values, int n_param
 {
     if(first_data)
     {
-        sprintf(jsonString, "");
+        sprintf(jsonString, " ");
         jsonString = strcat(jsonString, "Hora: epoch/hh:mm:ss\n");
         jsonString = strcat(jsonString, "Data: dd/mm/aaaa\n");
     }
 
     char comma[3];
 
-    sprintf(comma, "");
+    sprintf(comma, " ");
     if(!last_data)
         sprintf(comma, ",\n");
 
@@ -28,10 +28,10 @@ void add_json_object(char name[], parameter_t* names, float* values, int n_param
     jsonString = strcat(jsonString, "\": {");
 
     int i;
-    char aux[10];
+    char aux[14];
     for(i = 0; i < n_params; ++i)
     {
-        gcvt(values[i], 3, aux);
+        gcvt(values[i], 9, aux);
 
         jsonString = strcat(jsonString, "\"");
         jsonString = strcat(jsonString, names[i].name);
@@ -51,7 +51,7 @@ void main()
 {
     char* object_names[] = {"00:15"};
     parameter_t parameter_names[] = { "v", "a", "fp", "w", "var", "va", "f", "qe"};
-    float values[] = {110.5, 0.55, 0.9, 1.01, 0.11, 0.01, 30.0, 1};
+    float values[] = {110.5, 0.55, 0.9, -1.123128369182631, 0.11, 0.01, 30.0, 1};
 
     char jsonString[400];
 
