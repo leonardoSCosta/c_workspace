@@ -230,7 +230,9 @@ int main()
 
     readJsonFile(jsonParams);
     remove_spaces(jsonParams);
-    printf("%s\n\n Delimiter ok = %d\n\n", jsonParams, count_delimiters(jsonParams));
+    printf("%s\n", jsonParams);
+    return 0;
+//     printf("%s\n\n Delimiter ok = %d\n\n", jsonParams, count_delimiters(jsonParams));
 
     int key_end = 0;
     while(key_end != -1)
