@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+#define JSON_MAX_SIZE 4000
+
 void readJsonFile(char jsonParams[])
 {
     char filename[] = "/home/leonardo/SGRIDD/jsonParams.json";
@@ -14,10 +16,10 @@ void readJsonFile(char jsonParams[])
         linha = (char*)malloc(255*sizeof(char));
         int jsonI = 0;
 
-        while(fgets(linha, 255, fp) != NULL && jsonI < 2000)
+        while(fgets(linha, 255, fp) != NULL && jsonI < JSON_MAX_SIZE)
         {
             int i;
-            for (i = 0; i < strlen(linha) && jsonI < 2000; ++i, ++jsonI)
+            for (i = 0; i < strlen(linha) && jsonI < JSON_MAX_SIZE; ++i, ++jsonI)
             {
                 jsonParams[jsonI] = *(linha+i);
             }
@@ -223,7 +225,7 @@ void get_content_values(char data[], char prefix[10], char parent_key[])
 
 int main()
 {
-    char jsonParams[2000], key_content[1000];
+    char jsonParams[JSON_MAX_SIZE], key_content[1000];
 
     char validKeys[][100] = {"auto_control", "power_control"};
     char key_found[100], prefix[10] = "";
