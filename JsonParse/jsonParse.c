@@ -2,11 +2,16 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define JSON_MAX_SIZE 4000
+#define JSON_MAX_SIZE 6500
+
+#define RED "\033[0;31m"
+#define BLUE "\033[0;34m"
+#define GREEN "\033[0;92m"
+#define RESET "\033[0m"
 
 void readJsonFile(char jsonParams[])
 {
-    char filename[] = "/home/leonardo/SGRIDD/jsonParams.json";
+    char filename[] = "/home/leonardo/SGRIDD/jsonExtended.json";
     FILE *fp;
     fp = fopen(filename, "r");
 
@@ -183,7 +188,7 @@ int get_key_single_value(char data[], int key_end, char key_value[])
 void get_content_values(char data[], char prefix[10], char parent_key[])
 {
     int key_value_end = 0;
-    char value_key_content[1000], value_key[100];
+    char value_key_content[5000], value_key[100];
     char back_prefix[10], back_parent[100];
     sprintf(back_prefix, "%s", prefix);
     sprintf(back_parent, "%s", parent_key);
@@ -200,7 +205,7 @@ void get_content_values(char data[], char prefix[10], char parent_key[])
 
                 key_value_end = get_key_single_value(data, key_value_end,
                                                      value_key_content);
-//                 printf(" %s\t| %s = %s @ %s\n", prefix, value_key, value_key_content, parent_key);
+                printf(" %s\t| %s = %s @ %s\n", prefix, value_key, value_key_content, parent_key);
                 printf(" %s\t| %s = %s\n", prefix, value_key, value_key_content);
             }
             else
@@ -225,16 +230,17 @@ void get_content_values(char data[], char prefix[10], char parent_key[])
 
 int main()
 {
-    char jsonParams[JSON_MAX_SIZE], key_content[1000];
+    char jsonParams[JSON_MAX_SIZE], key_content[JSON_MAX_SIZE];
 
     char validKeys[][100] = {"auto_control", "power_control"};
     char key_found[100], prefix[10] = "";
 
     readJsonFile(jsonParams);
     remove_spaces(jsonParams);
-    printf("%s\n", jsonParams);
-    return 0;
-//     printf("%s\n\n Delimiter ok = %d\n\n", jsonParams, count_delimiters(jsonParams));
+//     printf("%s\n", jsonParams);
+//     return 0;
+    printf("%s%s\n\n%s Delimiter ok = %d\n Json Size = %lu%s\n\n", GREEN, jsonParams, BLUE,
+            count_delimiters(jsonParams), strlen(jsonParams), RESET);
 
     int key_end = 0;
     while(key_end != -1)
