@@ -24,8 +24,23 @@ void float_to_str(char str[], int ndigit, float val)
     else
         printf("Number too large for conversion\n");
 
+//     itoa(integer, i, 10);
     char i[15], d[15];
     sprintf(i, "%d", integer);
+
+    char negative_decimal = decimals < 0;
+    if(negative_decimal)
+    {
+        decimals *= -1;
+        if(integer > 0)
+        {
+            char i_aux[15];
+            sprintf(i_aux, "-%s", i);
+            sprintf(i, "%s", i_aux);
+        }
+        first_digits++;
+    }
+//     itoa(decimals, d, 10);
     sprintf(d, "%d", decimals);
 
     i[first_digits] = 0;
@@ -65,10 +80,10 @@ void float_to_str_2(char str[], int ndigit, float val)
 
 int main()
 {
-    float data = 1012.025000000006;
-    char string_data[6];
+    float data = -120.025000000006;
+    char string_data[15];
 
-    float_to_str(string_data, 4, data);
+    float_to_str(string_data, 6, data);
     printf("%s\n", string_data);
 
     return 0;
