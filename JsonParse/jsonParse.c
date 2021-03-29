@@ -11,7 +11,7 @@
 
 void readJsonFile(char jsonParams[])
 {
-    char filename[] = "/home/leonardo/SGRIDD/jsonExtended.json";
+    char filename[] = "/home/leonardo/SGRIDD/jsonParams.json";
     FILE *fp;
     fp = fopen(filename, "r");
 
