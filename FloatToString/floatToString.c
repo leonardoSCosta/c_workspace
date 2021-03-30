@@ -82,9 +82,10 @@ void float_to_str_2(char str[], int ndigit, float val)
 
 void reverse_str(char in[], char out[])
 {
-    int sz = strlen(in), i;
+    int sz = strlen(in)-1, i;
     for(i = 0; i <= sz; ++i)
-        out[i] = in[sz-i-1];
+        out[i] = in[sz-i];
+    out[i] = 0;
 }
 
 int insert_dot(char val[], int dot_pos)
