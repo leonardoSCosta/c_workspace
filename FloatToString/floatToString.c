@@ -170,6 +170,8 @@ int main()
 
 //     float_to_str(string_data, 9, data);
     int64_to_str(string_data, 9, data, 6);
+    char d_aux[] = "0";
+    int test = insert_dot(d_aux, -5);
     printf("rest: %s\n", string_data);
 
     return 0;
