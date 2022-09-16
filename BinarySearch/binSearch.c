@@ -23,17 +23,17 @@ const uint32_t _TEMPERATURE_ADC_READ[] = {110, 111, 112, 113, 114, 115, 116,
 uint8_t _binary_search(uint8_t min, uint8_t max, uint32_t target)
 {
     uint8_t avg = (uint8_t)floor((min+max)/2.0);
-
+    if(min > max)
+        return avg;
     printf("i=%d, v=%d\n", avg,_TEMPERATURE_ADC_READ[avg]);
 
     if(_TEMPERATURE_ADC_READ[avg] == target)
         return avg;
-    else if(_TEMPERATURE_ADC_READ[avg] < target)
+    else if(_TEMPERATURE_ADC_READ[avg] < target)// Procura na direita
         min = avg + 1;
-    else if(_TEMPERATURE_ADC_READ[avg] > target)
+    else if(_TEMPERATURE_ADC_READ[avg] > target)// Procura na esquerda
         max = avg - 1;
     return _binary_search(min, max, target);
-
 }
 
 uint8_t _find_adc_read_index_bin(uint32_t adc_val)
@@ -51,7 +51,7 @@ uint8_t _find_adc_read_index(uint32_t adc_val)
 
     for(i=0; i < _TEMPERATURE_N_SAMPLES; ++i)
     {
-        if(abs(adc_val - _TEMPERATURE_ADC_READ[index]) > 
+        if(abs(adc_val - _TEMPERATURE_ADC_READ[index]) >
                 abs(adc_val - _TEMPERATURE_ADC_READ[i]) )
         {
             index = i;
@@ -64,10 +64,10 @@ int main()
 {
     uint32_t val = 2000;
 
-    uint8_t index = _find_adc_read_index(val);
+    uint8_t index = _find_adc_read_index_bin(val);
 
     printf("Valor: %d, Índice: %d, Valor encontrado: %d\n", val, index,
             _TEMPERATURE_ADC_READ[index]);
-    
+
     return 0;
 }
